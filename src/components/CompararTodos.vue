@@ -340,7 +340,7 @@ const performCrossValidation = () => {
       const minZ = Math.min(...zValues)
       return {
         valid: false,
-        message: '⚠️ Los métodos NO convergen al mismo Z',
+        message: 'Los métodos NO convergen al mismo Z',
         zValues: methods.map(m => ({ name: m.name, z: m.z })),
         difference: maxZ - minZ,
         methods
@@ -356,7 +356,7 @@ const performCrossValidation = () => {
       if (!allVarsEqual) {
         return {
           valid: false,
-          message: `⚠️ Variable X${i+1} tiene valores diferentes`,
+          message: `Variable X${i+1} tiene valores diferentes`,
           varIndex: i + 1,
           varValues: methods.map(m => ({ name: m.name, value: m.vars[i] })),
           methods
@@ -366,7 +366,7 @@ const performCrossValidation = () => {
 
     return {
       valid: true,
-      message: '✓ TODOS los métodos convergen a la MISMA solución',
+      message: 'Todos los métodos convergen a la MISMA solución',
       solution: {
         variables: methods[0].vars,
         z: methods[0].z
@@ -409,7 +409,7 @@ const performCrossValidation = () => {
 
     return {
       valid: true,
-      message: '✓ Todos los métodos de transporte son factibles',
+      message: 'Todos los métodos de transporte son factibles',
       methods: transportMethods,
       best: {
         method: bestMethod.name,
@@ -778,7 +778,7 @@ const esProblemaTransporte = computed(() => {
         <div v-if="solutionResults.esquinaNoroeste" class="method-result-card transport-card">
           <h4 class="transport-method-title">
             Método Esquina Noroeste
-            <span v-if="solutionResults.mejorTransporte === 'Esquina Noroeste'" class="best-badge">⭐ Mejor</span>
+            <span v-if="solutionResults.mejorTransporte === 'Esquina Noroeste'" class="best-badge"><span class="mi" aria-hidden="true">star</span> Mejor</span>
           </h4>
           <div v-if="!solutionResults.esquinaNoroeste.error" class="result-content">
             <p class="result-z">Costo Total = <strong>{{ solutionResults.esquinaNoroeste.z?.toFixed(2) }}</strong></p>
@@ -790,7 +790,7 @@ const esProblemaTransporte = computed(() => {
         <div v-if="solutionResults.costoMinimo" class="method-result-card transport-card">
           <h4 class="transport-method-title">
             Método Costo Mínimo
-            <span v-if="solutionResults.mejorTransporte === 'Costo Mínimo'" class="best-badge">⭐ Mejor</span>
+            <span v-if="solutionResults.mejorTransporte === 'Costo Mínimo'" class="best-badge"><span class="mi" aria-hidden="true">star</span> Mejor</span>
           </h4>
           <div v-if="!solutionResults.costoMinimo.error" class="result-content">
             <p class="result-z">Costo Total = <strong>{{ solutionResults.costoMinimo.z?.toFixed(2) }}</strong></p>
@@ -802,7 +802,7 @@ const esProblemaTransporte = computed(() => {
         <div v-if="solutionResults.vogel" class="method-result-card transport-card">
           <h4 class="transport-method-title">
             Método Vogel (VAM)
-            <span v-if="solutionResults.mejorTransporte === 'Vogel (VAM)'" class="best-badge">⭐ Mejor</span>
+            <span v-if="solutionResults.mejorTransporte === 'Vogel (VAM)'" class="best-badge"><span class="mi" aria-hidden="true">star</span> Mejor</span>
           </h4>
           <div v-if="!solutionResults.vogel.error" class="result-content">
             <p class="result-z">Costo Total = <strong>{{ solutionResults.vogel.z?.toFixed(2) }}</strong></p>
@@ -814,8 +814,8 @@ const esProblemaTransporte = computed(() => {
       <!-- VALIDACIÓN CRUZADA -->
       <div v-if="validationResults.linealConvergence && validationResults.linealConvergence.methods.length > 1" class="validation-section">
         <h3 class="validation-title">
-          <span v-if="validationResults.linealConvergence.valid">✓</span>
-          <span v-else>⚠️</span>
+          <span v-if="validationResults.linealConvergence.valid" class="mi" aria-hidden="true">check_circle</span>
+          <span v-else class="mi" aria-hidden="true">warning</span>
           Validación Cruzada
         </h3>
 
@@ -826,7 +826,7 @@ const esProblemaTransporte = computed(() => {
             <h4>Convergencia Confirmada:</h4>
             <div class="method-convergence-list">
               <div v-for="method in validationResults.linealConvergence.methods" :key="method.name" class="convergence-item">
-                <span class="method-icon">✓</span>
+                <span class="method-icon mi" aria-hidden="true">check_circle</span>
                 <strong>{{ method.name }}:</strong>
                 <span class="convergence-values">
                   <span v-for="(varVal, idx) in method.vars" :key="idx">
@@ -836,7 +836,7 @@ const esProblemaTransporte = computed(() => {
                 </span>
               </div>
             </div>
-            <p class="convergence-confirmation">✓✓✓ Todos los métodos dan la MISMA solución</p>
+            <p class="convergence-confirmation"><span class="mi" aria-hidden="true">verified</span> Todos los métodos dan la MISMA solución</p>
           </div>
 
           <div v-else class="convergence-warning">
@@ -864,7 +864,7 @@ const esProblemaTransporte = computed(() => {
 
       <!-- COMPARACIÓN DE TRANSPORTE -->
       <div v-if="validationResults.transportComparison && validationResults.transportComparison.methods.length > 0" class="validation-section">
-        <h3 class="validation-title">✓ Comparación de Métodos de Transporte</h3>
+        <h3 class="validation-title"><span class="mi" aria-hidden="true">check_circle</span> Comparación de Métodos de Transporte</h3>
 
         <div class="validation-box validation-info">
           <p class="validation-message">{{ validationResults.transportComparison.message }}</p>
@@ -884,12 +884,12 @@ v-for="method in validationResults.transportComparison.methods" :key="method.nam
                     :class="{ 'best-transport-row': method.name === validationResults.transportComparison.best.method }">
                   <td>
                     {{ method.name }}
-                    <span v-if="method.name === validationResults.transportComparison.best.method" class="best-indicator">⭐</span>
+                    <span v-if="method.name === validationResults.transportComparison.best.method" class="best-indicator mi" aria-hidden="true">star</span>
                   </td>
                   <td>{{ method.cost.toFixed(2) }}</td>
                   <td>
                     <span v-if="method.name === validationResults.transportComparison.best.method" class="status-best">MEJOR</span>
-                    <span v-else class="status-ok">✓ Factible</span>
+                    <span v-else class="status-ok"><span class="mi" aria-hidden="true">check_circle</span> Factible</span>
                   </td>
                 </tr>
               </tbody>
@@ -898,7 +898,7 @@ v-for="method in validationResults.transportComparison.methods" :key="method.nam
 
           <div v-if="validationResults.transportComparison.best.savings > 0" class="savings-info">
             <p class="savings-text">
-              💰 Ahorro al usar <strong>{{ validationResults.transportComparison.best.method }}</strong>:
+              <span class="mi" aria-hidden="true">savings</span> Ahorro al usar <strong>{{ validationResults.transportComparison.best.method }}</strong>:
               ${{ validationResults.transportComparison.best.savings.toFixed(2) }}
             </p>
           </div>

@@ -392,6 +392,26 @@ watch(currentView, (newVal) => {
   box-sizing: border-box;
 }
 
+/* Iconos: Material Symbols Rounded (Google Fonts) */
+.mi {
+  font-family: 'Material Symbols Rounded';
+  font-weight: normal;
+  font-style: normal;
+  font-size: 1em;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+  -webkit-font-feature-settings: 'liga';
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+  vertical-align: -0.125em;
+}
+
 body {
   font-family: var(--font-family-base);
   background: var(--color-primary);
@@ -439,23 +459,20 @@ body {
   margin: 0 auto;
   display: flex;
   align-items: center;
-  gap: 2.5rem;
-  position: relative;
+  gap: clamp(1rem, 3vw, 2.5rem);
 }
 
 .header-logo {
   height: clamp(75px, 8vw, 100px);
   width: auto;
   object-fit: contain;
-  position: relative;
-  z-index: 1;
+  flex: none;
   filter: drop-shadow(0 2px 6px rgba(59, 130, 246, 0.08));
 }
 
 .header-text {
-  position: absolute;
-  left: 0;
-  right: 0;
+  flex: 1;
+  min-width: 0;
   text-align: center;
 }
 
@@ -1256,6 +1273,14 @@ body {
 
   .header-logo {
     height: 60px;
+    flex: none;
+  }
+
+  .header-text {
+    position: static;
+    flex: 1;
+    min-width: 0;
+    text-align: center;
   }
 
   .title {
@@ -1305,6 +1330,9 @@ body {
 
   .btn-compare-all {
     width: 100%;
+    padding: 0.9rem 1.25rem;
+    font-size: 1rem;
+    white-space: normal;
   }
 
   .method-navigation {
@@ -1334,7 +1362,6 @@ body {
 
   .header-text {
     position: static;
-    margin-left: 0.5rem;
   }
 
   .title {
@@ -1370,6 +1397,11 @@ body {
 
   .compare-card {
     padding: 1rem;
+  }
+
+  .btn-compare-all {
+    font-size: 0.92rem;
+    padding: 0.85rem 1rem;
   }
 
   .badge {

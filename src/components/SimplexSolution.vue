@@ -143,7 +143,7 @@ const exportToPDF = async () => {
   <div class="simplex-solution">
     <!-- Error boundary -->
     <div v-if="solveError" class="solve-error-card" role="alert">
-      <div class="solve-error-icon" aria-hidden="true">⚠</div>
+      <div class="solve-error-icon mi" aria-hidden="true">warning</div>
       <div class="solve-error-body">
         <h3 class="solve-error-title">No se pudo resolver el problema</h3>
         <p class="solve-error-message">{{ solveError }}</p>
@@ -364,7 +364,7 @@ const exportToPDF = async () => {
       </div>
     <div style="height: 10px;"></div>
       <!-- Acciones -->
-      <p v-if="pdfError" class="pdf-error-msg">⚠ {{ pdfError }}</p>
+      <p v-if="pdfError" class="pdf-error-msg"><span class="mi" aria-hidden="true">warning</span> {{ pdfError }}</p>
       <div class="action-buttons">
         <button class="btn btn-secondary" @click="exportToPDF">
           Exportar a PDF
